@@ -4,17 +4,17 @@ import mysql.connector
 app = Flask(__name__)
 
 # DB Connection
- #conn = mysql.connector.connect(
-    host="localhost",
-    user="root",
-    password="udaykiran",
-    database="bus_db"
-)
+# conn = mysql.connector.connect(
+#     host="localhost",
+#     user="root",
+#     password="udaykiran",
+#     database="bus_db"
+# )
 conn = mysql.connector.connect(
-    host="localhost",
-    user="root",
-    password="YOUR_PASSWORD",
-    database="bus_db"
+  host="localhost",
+  user="root",
+  password="YOUR_PASSWORD",
+  database="bus_db"
 )
 cursor = conn.cursor()
 @app.route('/')
