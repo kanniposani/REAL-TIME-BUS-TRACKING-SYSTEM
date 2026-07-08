@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bus Tracking</title>
+</head>
+<body>
+
+<h2>Real-Time Bus Location 🚍</h2>
+
+<input type="number" id="bus_id" placeholder="Enter Bus ID">
+<button onclick="getLocation()">Track Bus</button>
+
+<p id="output"></p>
+
+<script>
+function getLocation() {
+    let busId = document.getElementById("bus_id").value;
+
+    fetch(`http://127.0.0.1:5000/get_location/${busId}`)
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("output").innerHTML = `
+            <h3>📍 Bus Location</h3>
+            Latitude: ${data.latitude} <br>
+            Longitude: ${data.longitude} <br>
+            Speed: ${data.speed} km/h <br>
+            Time: ${data.time}
+        `;
+    });
+}
+</script>
+
+</body>
+</html>
